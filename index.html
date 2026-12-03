@@ -1,0 +1,1763 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>十勝岳ジオパーク｜ジオめぐりコースガイド（A・B・C・D）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans+SC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-page: #F4F1EA;
+    --bg-card: #FFFFFF;
+    --ink-main: #1A221E;
+    --ink-sub: #54605A;
+    --ink-muted: #7F8C86;
+    --accent-primary: #2B6E4E;
+    --accent-soft: #E6F2EC;
+    --accent-warm: #D8573B;
+    --accent-warm-soft: #FDECE8;
+    --accent-amber: #C97A1E;
+    --accent-amber-soft: #FDF3E4;
+    --accent-blue: #257396;
+    --accent-blue-soft: #E4F2F8;
+    --line-border: #E4DFD5;
+    --shadow-card: 0 8px 24px rgba(24, 34, 29, 0.06);
+    --radius-xl: 22px;
+    --radius-md: 14px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: #E7E2D8;
+    font-family: 'Noto Sans JP', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--ink-main);
+    font-feature-settings: "palt";
+  }
+
+  body {
+    max-width: 480px;
+    margin: 0 auto;
+    min-height: 100vh;
+    background-color: var(--bg-page);
+    box-shadow: 0 0 42px rgba(0, 0, 0, 0.09);
+    padding-bottom: 96px;
+    position: relative;
+  }
+
+  /* Sticky Top Bar */
+  .app-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(244, 241, 234, 0.9);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(26, 34, 30, 0.08);
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .header-brand {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--accent-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .header-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent-warm);
+    flex-shrink: 0;
+  }
+
+  /* 3-Language Segmented Switcher (JA / ZH / EN) */
+  .lang-switcher {
+    display: inline-flex;
+    background: #E5E0D5;
+    padding: 3px;
+    border-radius: 999px;
+    border: 1px solid rgba(26, 34, 30, 0.08);
+    flex-shrink: 0;
+  }
+
+  .lang-btn {
+    border: none;
+    background: transparent;
+    color: var(--ink-sub);
+    font-family: 'Plus Jakarta Sans', 'Noto Sans JP', 'Noto Sans SC', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 4px 9px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    line-height: 1.2;
+  }
+
+  .lang-btn.active {
+    background: #1A221E;
+    color: #FFFFFF;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+  }
+
+  /* Course Selector Strip (A / B / C / D) */
+  .course-nav-wrap {
+    padding: 12px 16px 4px;
+  }
+
+  .course-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 7px;
+  }
+
+  .course-tab {
+    background: #FFFFFF;
+    border: 1.5px solid var(--line-border);
+    border-radius: 14px;
+    padding: 9px 6px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    transition: all 0.2s ease;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.03);
+  }
+
+  .course-tab .tab-code {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--ink-muted);
+    letter-spacing: 0.02em;
+  }
+
+  .course-tab .tab-name {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink-main);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+
+  .course-tab.active {
+    background: var(--course-theme, #2B6E4E);
+    border-color: var(--course-theme, #2B6E4E);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px rgba(26, 34, 30, 0.16);
+  }
+
+  .course-tab.active .tab-code {
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .course-tab.active .tab-name {
+    color: #FFFFFF;
+  }
+
+  /* Hero Section */
+  .hero {
+    padding: 10px 16px 6px;
+  }
+
+  .hero-card {
+    background: linear-gradient(155deg, var(--course-hero-a, #21362D) 0%, var(--course-hero-b, #14211B) 100%);
+    border-radius: var(--radius-xl);
+    padding: 20px 18px 18px;
+    color: #FFFFFF;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 14px 28px rgba(20, 30, 25, 0.2);
+    transition: background 0.35s ease;
+  }
+
+  .hero-visual-bg {
+    position: absolute;
+    right: -12px;
+    bottom: -8px;
+    width: 210px;
+    height: 145px;
+    opacity: 0.22;
+    pointer-events: none;
+  }
+
+  .course-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    margin-bottom: 10px;
+  }
+
+  .hero-title {
+    font-size: 22px;
+    font-weight: 900;
+    line-height: 1.32;
+    margin-bottom: 8px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-lead {
+    font-size: 13px;
+    line-height: 1.66;
+    color: rgba(255, 255, 255, 0.88);
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .quick-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .stat-box {
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 13px;
+    padding: 9px 6px;
+    text-align: center;
+  }
+
+  .stat-icon {
+    font-size: 15px;
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .stat-val {
+    font-size: 12px;
+    font-weight: 800;
+    display: block;
+    color: #FFFFFF;
+    line-height: 1.3;
+  }
+
+  .stat-lbl {
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.74);
+    display: block;
+    margin-top: 2px;
+    line-height: 1.25;
+  }
+
+  /* Section Blocks */
+  .section-block {
+    padding: 14px 16px 4px;
+  }
+
+  .block-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 9px;
+  }
+
+  .block-title {
+    font-size: 15.5px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .block-hint {
+    font-size: 11px;
+    color: var(--ink-muted);
+    font-weight: 600;
+  }
+
+  .map-card {
+    background: var(--bg-card);
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--line-border);
+    padding: 13px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .map-svg-wrap {
+    width: 100%;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #EEF3EF;
+    border: 1px solid #DCE5DF;
+  }
+
+  .map-node {
+    cursor: pointer;
+  }
+
+  .mode-switch-bar {
+    display: flex;
+    background: #EAE5DA;
+    padding: 4px;
+    border-radius: 12px;
+    margin-top: 11px;
+  }
+
+  .mode-btn {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 8px 6px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-sub);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .mode-btn.active {
+    background: #FFFFFF;
+    color: var(--ink-main);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  }
+
+  /* Timeline Spot Cards */
+  .timeline-list {
+    position: relative;
+    padding-left: 22px;
+    margin-top: 6px;
+  }
+
+  .timeline-list::before {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 22px;
+    bottom: 24px;
+    width: 2.5px;
+    background: linear-gradient(180deg, var(--course-theme, #2B6E4E), #D8573B, #C97A1E, #257396, var(--course-theme, #2B6E4E));
+    border-radius: 99px;
+  }
+
+  .spot-item {
+    position: relative;
+    margin-bottom: 12px;
+  }
+
+  .spot-pin {
+    position: absolute;
+    left: -22px;
+    top: 18px;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    border: 4px solid var(--course-theme, #2B6E4E);
+    z-index: 2;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    transition: transform 0.2s, background 0.2s;
+  }
+
+  .spot-item.checked .spot-pin {
+    background: var(--course-theme, #2B6E4E);
+    border-color: #D9EFE4;
+  }
+
+  .spot-card {
+    background: var(--bg-card);
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--line-border);
+    padding: 15px;
+    box-shadow: var(--shadow-card);
+    transition: border-color 0.2s, transform 0.15s;
+  }
+
+  .spot-item.active-highlight .spot-card {
+    border-color: var(--course-theme, #2B6E4E);
+    box-shadow: 0 10px 26px rgba(26, 34, 30, 0.13);
+  }
+
+  .spot-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .spot-tag {
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 7px;
+    background: var(--accent-soft);
+    color: var(--accent-primary);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .spot-code {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink-muted);
+  }
+
+  .spot-name {
+    font-size: 16.5px;
+    font-weight: 800;
+    line-height: 1.35;
+    margin-bottom: 2px;
+  }
+
+  .spot-formal {
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    margin-bottom: 10px;
+  }
+
+  .spot-summary {
+    font-size: 13px;
+    line-height: 1.68;
+    color: #323B37;
+    margin-bottom: 11px;
+  }
+
+  .look-box {
+    background: #F8F6F1;
+    border-radius: 12px;
+    padding: 10px 12px;
+    border: 1px dashed #D6D0C4;
+    margin-bottom: 12px;
+  }
+
+  .look-label {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--course-theme, #2B6E4E);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 4px;
+  }
+
+  .look-text {
+    font-size: 12.2px;
+    line-height: 1.6;
+    color: var(--ink-sub);
+  }
+
+  .spot-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .checkin-btn {
+    flex: 1;
+    border: 1.5px solid var(--line-border);
+    background: #FFFFFF;
+    color: var(--ink-main);
+    border-radius: 11px;
+    padding: 9px 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.2s;
+  }
+
+  .spot-item.checked .checkin-btn {
+    background: var(--accent-soft);
+    border-color: var(--course-theme, #2B6E4E);
+    color: var(--course-theme, #2B6E4E);
+  }
+
+  .walk-connector {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #E9E4D9;
+    color: var(--ink-sub);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 11px;
+    border-radius: 999px;
+    margin: 0 0 12px 2px;
+  }
+
+  /* Tips Card */
+  .prep-card {
+    background: var(--bg-card);
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--line-border);
+    padding: 16px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .prep-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .prep-item {
+    background: #F8F6F1;
+    border-radius: 12px;
+    padding: 10px 11px;
+    font-size: 12px;
+    line-height: 1.52;
+  }
+
+  .prep-item strong {
+    display: block;
+    font-size: 12px;
+    color: var(--ink-main);
+    margin-bottom: 3px;
+  }
+
+  .prep-item span {
+    color: var(--ink-sub);
+  }
+
+  /* Footer */
+  .footer-card {
+    margin: 16px 16px 0;
+    background: #EAE5DA;
+    border-radius: var(--radius-xl);
+    padding: 16px;
+    font-size: 12px;
+    color: var(--ink-sub);
+    line-height: 1.65;
+  }
+
+  .footer-card h3 {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--ink-main);
+    margin-bottom: 5px;
+  }
+
+  .tel-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+    background: var(--course-theme, #2B6E4E);
+    color: #FFFFFF;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 12.5px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    width: 100%;
+    justify-content: center;
+    transition: background 0.25s ease;
+  }
+
+  /* Bottom Floating Dock */
+  .bottom-dock {
+    position: fixed;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 28px);
+    max-width: 448px;
+    background: rgba(22, 30, 26, 0.95);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    color: #FFFFFF;
+    border-radius: 18px;
+    padding: 11px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+    z-index: 60;
+  }
+
+  .dock-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .dock-title {
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .dock-sub {
+    font-size: 10.5px;
+    color: rgba(255, 255, 255, 0.72);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .dock-progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .dock-bar {
+    width: 70px;
+    height: 7px;
+    background: rgba(255, 255, 255, 0.18);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .dock-fill {
+    height: 100%;
+    width: 0%;
+    background: #58D698;
+    border-radius: 99px;
+    transition: width 0.3s ease;
+  }
+
+  .dock-count {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    color: #7CE8B2;
+  }
+</style>
+</head>
+<body>
+
+  <!-- Top Sticky Header with 3-Language Switcher (JA / ZH / EN) -->
+  <header class="app-header">
+    <div class="header-brand">
+      <span class="header-dot"></span>
+      <span id="ui-brand">十勝岳ジオパーク｜ジオめぐり</span>
+    </div>
+    <div class="lang-switcher" role="group" aria-label="Language Switcher">
+      <button class="lang-btn active" data-lang="ja" onclick="setLanguage('ja')">日本語</button>
+      <button class="lang-btn" data-lang="zh" onclick="setLanguage('zh')">中文</button>
+      <button class="lang-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
+    </div>
+  </header>
+
+  <!-- Course Switcher Tabs (A / B / C / D) -->
+  <nav class="course-nav-wrap" aria-label="Course Selector">
+    <div class="course-tabs" id="course-tabs">
+      <button class="course-tab active" data-course="A" onclick="selectCourse('A')">
+        <span class="tab-code">A</span>
+        <span class="tab-name" id="tab-name-A">ものがたり1</span>
+      </button>
+      <button class="course-tab" data-course="B" onclick="selectCourse('B')">
+        <span class="tab-code">B</span>
+        <span class="tab-name" id="tab-name-B">ものがたり2</span>
+      </button>
+      <button class="course-tab" data-course="C" onclick="selectCourse('C')">
+        <span class="tab-code">C</span>
+        <span class="tab-name" id="tab-name-C">泥流と復興</span>
+      </button>
+      <button class="course-tab" data-course="D" onclick="selectCourse('D')">
+        <span class="tab-code">D</span>
+        <span class="tab-name" id="tab-name-D">森と火山</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero Summary Card -->
+  <section class="hero">
+    <div class="hero-card" id="hero-card">
+      <svg class="hero-visual-bg" viewBox="0 0 240 160" fill="none">
+        <path d="M10 150 L85 45 L112 68 L138 32 L230 150 Z" fill="#FFFFFF"/>
+        <path d="M98 56 L112 68 L126 50 L115 84 Z" fill="#FFFFFF"/>
+      </svg>
+
+      <span class="course-kicker" id="hero-kicker">COURSE A</span>
+      <h1 class="hero-title" id="hero-title">【Aコース】十勝岳ものがたり1</h1>
+      <p class="hero-lead" id="hero-lead"></p>
+
+      <div class="quick-stats">
+        <div class="stat-box">
+          <span class="stat-icon" id="stat1-icon">👟</span>
+          <span class="stat-val" id="stat1-val"></span>
+          <span class="stat-lbl" id="stat1-lbl"></span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-icon" id="stat2-icon">⏱️</span>
+          <span class="stat-val" id="stat2-val"></span>
+          <span class="stat-lbl" id="stat2-lbl"></span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-icon" id="stat3-icon">🎒</span>
+          <span class="stat-val" id="stat3-val"></span>
+          <span class="stat-lbl" id="stat3-lbl"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Route Diagram & Audience Tone Toggle -->
+  <section class="section-block">
+    <div class="block-header">
+      <h2 class="block-title" id="ui-map-heading">🗺️ コースルート図</h2>
+      <span class="block-hint" id="ui-map-hint">番号タップで移動</span>
+    </div>
+
+    <div class="map-card">
+      <div class="map-svg-wrap" id="map-svg-wrap"></div>
+
+      <div class="mode-switch-bar" role="group" aria-label="解説モード切替">
+        <button class="mode-btn active" id="btn-mode-std" onclick="setToneMode('standard')">📖 標準解説</button>
+        <button class="mode-btn" id="btn-mode-kids" onclick="setToneMode('kids')">🧒 親子・キッズ</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Step-by-Step Guide List -->
+  <section class="section-block">
+    <div class="block-header">
+      <h2 class="block-title" id="ui-timeline-heading">👣 巡回ガイド</h2>
+      <span class="block-hint" id="ui-timeline-hint">現地でチェック記録</span>
+    </div>
+
+    <div class="timeline-list" id="timeline-list"></div>
+  </section>
+
+  <!-- Practical Tips -->
+  <section class="section-block">
+    <div class="block-header">
+      <h2 class="block-title" id="ui-tips-heading">💡 参加メモ・案内</h2>
+    </div>
+    <div class="prep-card">
+      <div class="prep-grid">
+        <div class="prep-item">
+          <strong id="tip1-title"></strong>
+          <span id="tip1-body"></span>
+        </div>
+        <div class="prep-item">
+          <strong id="tip2-title"></strong>
+          <span id="tip2-body"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Official Contact Footer -->
+  <footer class="footer-card">
+    <h3 id="ui-footer-title"></h3>
+    <p id="ui-footer-addr"></p>
+    <a href="tel:0166764004" class="tel-link">
+      <span>📞</span> <span id="ui-tel-btn"></span>
+    </a>
+  </footer>
+
+  <!-- Bottom Floating Dock -->
+  <div class="bottom-dock">
+    <div class="dock-info">
+      <span class="dock-title" id="ui-dock-title"></span>
+      <span class="dock-sub" id="ui-dock-sub"></span>
+    </div>
+    <div class="dock-progress-wrap">
+      <div class="dock-bar">
+        <div class="dock-fill" id="dock-fill"></div>
+      </div>
+      <span class="dock-count" id="dock-count">0 / 5</span>
+    </div>
+  </div>
+
+<script>
+  let currentLang = 'ja';
+  let currentCourse = 'A';
+  let currentTone = 'standard';
+
+  const checkedByCourse = {
+    A: [false, false, false, false, false],
+    B: [false, false, false, false, false],
+    C: [false, false, false, false, false],
+    D: [false, false, false, false, false]
+  };
+
+  const UI_STRINGS = {
+    ja: {
+      brand: "十勝岳ジオパーク｜ジオめぐり",
+      mapHeading: "🗺️ コースルート図",
+      mapHint: "番号タップで解説へ",
+      modeStd: "📖 ふつうの解説",
+      modeKids: "🧒 やさしい解説（キッズ）",
+      timelineHeading: "👣 歩く順番ガイド",
+      timelineHint: "現地でチェック記録",
+      lookLabel: "👀 現地での観察ポイント",
+      chkBtn: "この場所を見た！",
+      goalBtn: "ゴール達成をチェック！",
+      tipsHeading: "💡 散策メモ・案内",
+      footerTitle: "ガイド依頼・お問い合わせ",
+      footerAddr: "十勝岳ジオパーク推進協議会<br>〒071-0208 北海道上川郡美瑛町寿町2丁目3番13号 美瑛町町民センター 1F",
+      telBtn: "電話で問い合わせる（0166-76-4004）",
+      dockTitle: "観察チェック",
+      dockSub: "スポットのボタンで記録",
+      dockDone: "このコースの全ポイントを巡回しました！"
+    },
+    zh: {
+      brand: "十胜岳地质公园｜路线导览",
+      mapHeading: "🗺️ 路线示意图",
+      mapHint: "点击编号跳转",
+      modeStd: "📖 标准解说",
+      modeKids: "🧒 亲子/儿童解说",
+      timelineHeading: "👣 行走与巡回指南",
+      timelineHint: "现场打卡记录",
+      lookLabel: "👀 现场观察重点",
+      chkBtn: "已到达这里打卡！",
+      goalBtn: "完成本路线打卡！",
+      tipsHeading: "💡 出行贴士与说明",
+      footerTitle: "向导预约与咨询",
+      footerAddr: "十勝岳ジオパーク推進協議会<br>北海道上川郡美瑛町寿町2丁目3番13号 美瑛町町民センター 1F",
+      telBtn: "拨打电话咨询（0166-76-4004）",
+      dockTitle: "探索打卡进度",
+      dockSub: "点击各站点按钮记录",
+      dockDone: "已完成本路线全部打卡！"
+    },
+    en: {
+      brand: "Tokachidake Geopark | Geo-Trail",
+      mapHeading: "🗺️ Route Overview",
+      mapHint: "Tap number to jump",
+      modeStd: "📖 Standard Guide",
+      modeKids: "🧒 Family & Kids",
+      timelineHeading: "👣 Step-by-Step Route",
+      timelineHint: "Tap to log visits",
+      lookLabel: "👀 What to Look For",
+      chkBtn: "Mark as Visited",
+      goalBtn: "Complete Course",
+      tipsHeading: "💡 Tips & Programs",
+      footerTitle: "Guided Tours & Inquiries",
+      footerAddr: "Tokachidake Geopark Promotion Council<br>Biei Town Civic Center 1F, 2-3-13 Kotobuki-cho, Biei-cho, Kamikawa-gun, Hokkaido",
+      telBtn: "Call Inquiry (0166-76-4004)",
+      dockTitle: "Trail Progress",
+      dockSub: "Log each stop as you go",
+      dockDone: "All stops on this course completed!"
+    }
+  };
+
+  const COURSES = {
+    A: {
+      theme: "#2B6E4E",
+      heroA: "#21362D",
+      heroB: "#14211B",
+      tab: { ja: "ものがたり1", zh: "物语1", en: "Story 1" },
+      kicker: {
+        ja: "Aコース · 望岳台周辺（スニーカーOK）",
+        zh: "A路线 · 望岳台周边（穿运动鞋即可）",
+        en: "COURSE A · Bogakudai Area (Sneakers OK)"
+      },
+      title: {
+        ja: "【Aコース】十勝岳ものがたり1",
+        zh: "【A路线】十胜岳物语1",
+        en: "Course A: Mt. Tokachidake Story 1"
+      },
+      lead: {
+        ja: "望岳台のまわりをめぐり、噴火の痕跡を見る散策コース。登山道のはじめを歩きますが、登山靴は不要でスニーカーで行けます。小学生向けメニューや学校野外学習にも対応。",
+        zh: "环绕望岳台周边漫步，近距离观察火山喷发痕迹。虽经过登山道前段，但无需登山靴，穿运动鞋即可参与，也配有小学生体验内容与学校野外研学方案。",
+        en: "Explore volcanic eruption traces around Bogakudai along the lower trailhead. No hiking boots needed—sneakers are fine, with kid-friendly and school field-study options."
+      },
+      stats: [
+        { icon: "👟", val: { ja: "スニーカーOK", zh: "穿运动鞋即可", en: "Sneakers OK" }, lbl: { ja: "登山靴は不要", zh: "无需登山靴", en: "No hiking boots" } },
+        { icon: "⏱️", val: { ja: "徒歩 約50分", zh: "步行约50分钟", en: "~50 min walk" }, lbl: { ja: "約2.0 km 循環", zh: "全长约2.0 km", en: "~2.0 km loop" } },
+        { icon: "🎒", val: { ja: "小学生〜大人", zh: "小学生〜成人", en: "Kids & Adults" }, lbl: { ja: "野外学習対応", zh: "支持野外研学", en: "School programs" } }
+      ],
+      tip1: {
+        title: { ja: "👟 服装・装備", zh: "👟 穿着与装备", en: "👟 Footwear & Gear" },
+        body: { ja: "スニーカーで歩けます。標高が高く風があるため羽織ものがあると安心です。", zh: "运动鞋即可；山间风力较大，建议携带防风外套。", en: "Sneakers are suitable; bring a windproof layer for breezy mountain air." }
+      },
+      tip2: {
+        title: { ja: "🏫 子ども・学校向け", zh: "🏫 亲子与学校研学", en: "🏫 Kids & Schools" },
+        body: { ja: "小学生向けメニューや、学校教育の野外学習プログラムとして準備可能です。", zh: "备有小学生体验菜单，也可按需准备学校野外学习课程。", en: "Available with kids' activities and tailored school field-study plans." }
+      },
+      walks: [
+        { ja: "🚶 移動：400m（徒歩 約10分）", zh: "🚶 前往下一站：400m（步行约10分钟）", en: "🚶 Next: 400m (~10 min walk)" },
+        { ja: "🚶 移動：300m（徒歩 約8分）", zh: "🚶 前往下一站：300m（步行约8分钟）", en: "🚶 Next: 300m (~8 min walk)" },
+        { ja: "🚶 移動：300m（徒歩 約8分）", zh: "🚶 前往下一站：300m（步行约8分钟）", en: "🚶 Next: 300m (~8 min walk)" },
+        { ja: "🚶 帰路：1km（徒歩 約25分）", zh: "🚶 返回起点：1km（步行约25分钟）", en: "🚶 Return: 1km (~25 min walk)" }
+      ],
+      mapNodes: [
+        { x: 56, y: 142, label: { ja: "防災シェルター", zh: "防灾掩体", en: "Shelter" }, color: "#2B6E4E" },
+        { x: 132, y: 68, label: { ja: "大正泥流", zh: "大正泥流", en: "1926 Mudflow" }, color: "#D8573B" },
+        { x: 248, y: 52, label: { ja: "3300年前火砕流", zh: "3300年前火碎流", en: "3,300yr Pyroclastic" }, color: "#C97A1E" },
+        { x: 286, y: 130, label: { ja: "溶岩の断面", zh: "熔岩断面", en: "Lava Section" }, color: "#257396" }
+      ],
+      spots: [
+        {
+          code: "309",
+          tag: { ja: "START · 防災施設", zh: "起点 · 防灾避难设施", en: "START · Disaster Shelter" },
+          name: { ja: "十勝岳望岳台防災シェルター", zh: "十胜岳望岳台防灾掩体", en: "Tokachidake Bogakudai Disaster Shelter" },
+          formal: { ja: "正式名：十勝岳望岳台防災シェルター", zh: "正式名：十勝岳望岳台防災シェルター", en: "Official: Tokachidake Bogakudai Disaster Shelter" },
+          standard: {
+            ja: "突発的な噴火による噴石から身を守るための緊急避難施設です。非常品や食料を備蓄し、非常用発電機も設置されており、即時救出が困難な場合の一時避難に備えています。",
+            zh: "用于防范突发喷火飞石的紧急避难设施。备有应急物资、食品及应急发电机，在难以立即救援时可作为临时避难场所。",
+            en: "An emergency shelter protecting against ballistic projectiles during sudden eruptions, stocked with supplies, food, and a backup generator for temporary refuge."
+          },
+          kids: {
+            ja: "急に噴火して石が飛んできても守ってくれる「頑丈なひなんハウス」だよ。非常食や電気をつくる機械もあるんだ。",
+            zh: "火山突然喷发飞出石块时能保护大家的“安全堡垒”！里面还备有应急食物和发电机。",
+            en: "A sturdy safe house that shields visitors from flying rocks if an eruption starts suddenly, with emergency food and power."
+          },
+          lookStandard: {
+            ja: "頑丈な構造と出入口のつくりを確認し、活火山エリアを歩く前の安全確認を行いましょう。",
+            zh: "观察坚固的建筑结构与出入口设计，在踏入活火山步道前做好安全确认。",
+            en: "Check the reinforced structure and entrance design before stepping onto an active volcano trail."
+          },
+          lookKids: {
+            ja: "厚い壁や入り口を見てみよう！山へ行く前に「もしもの時の安全基地」を確認しよう。",
+            zh: "看看厚实的墙体和出入口，在出发前认识一下重要的安全避难所吧！",
+            en: "Spot the thick walls and entryways to see how the shelter keeps people safe."
+          }
+        },
+        {
+          code: "005",
+          tag: { ja: "1926年（大正15年）5月24日", zh: "1926年（大正15年）5月24日", en: "May 24, 1926 (Taisho Era)" },
+          name: { ja: "望岳台の大正泥流", zh: "望岳台的大正泥流", en: "Bogakudai Taisho Mudflow" },
+          formal: { ja: "正式名：白金の大正泥流堆積物", zh: "正式名：白金の大正泥流堆積物", en: "Official: Shirogane Taisho Mudflow Deposit" },
+          standard: {
+            ja: "1926年（大正15年）5月24日の十勝岳噴火で発生した泥流（大正泥流）の痕跡です。上富良野や美瑛の市街地まで流れ下り、大きな災害を引き起こしました。",
+            zh: "1926年（大正15年）5月24日十胜岳喷发引发的泥流（大正泥流）堆积痕迹，曾一路流至上富良野与美瑛市区并造成严重灾害。",
+            en: "Remains of the volcanic mudflow (lahar) triggered by the May 24, 1926 eruption, which surged down toward Kamifurano and Biei town centers causing major damage."
+          },
+          kids: {
+            ja: "1926年5月24日の噴火で、山の雪が一気に溶けて大きな岩や泥がふもとの町まで流れ下った「大正泥流」のあとだよ。",
+            zh: "1926年5月24日喷发时，高温融化山顶积雪，裹挟巨石与泥沙冲向山脚的“大正泥流”痕迹。",
+            en: "Traces of the 1926 Taisho Mudflow, when eruption heat melted snow and sent rocks and mud rushing down toward town."
+          },
+          lookStandard: {
+            ja: "大きさの異なる岩や土砂が混在して堆積した様子から、泥流の流下エネルギーを読み取れます。",
+            zh: "观察大小不一的岩块与砂土混杂堆积的状态，感受泥流强大的搬运威力。",
+            en: "Notice how boulders and fine sediment are mixed together, showing the force of the mudflow."
+          },
+          lookKids: {
+            ja: "大きな石と小さな砂が混ざっている地面を見て、泥流のパワーを想像してみよう！",
+            zh: "看看大石头和小沙子混在一起的地面，想象泥流冲下来时的力量！",
+            en: "Look at big rocks mixed with small stones to picture how fast the mudflow moved."
+          }
+        },
+        {
+          code: "008",
+          tag: { ja: "約3,300年前 · 2層構造", zh: "约3,300年前 · 双层堆积", en: "~3,300 yrs ago · Two Layers" },
+          name: { ja: "グラウンド火口の火砕流", zh: "Ground火口的火碎流", en: "Ground Crater Pyroclastic Flow" },
+          formal: { ja: "正式名：グラウンド火口火砕流堆積物", zh: "正式名：グラウンド火口火砕流堆積物", en: "Official: Ground Crater Pyroclastic Flow Deposit" },
+          standard: {
+            ja: "約3,300年前に十勝岳グラウンド火口が噴火した際の火砕流堆積物です。堆積物1および2の2つの層に分かれており、噴火の歴史を観察できます。",
+            zh: "约3,300年前十胜岳Ground火口喷发时的火碎流堆积物，明显分为上下两层（堆积物1和2），可观察多次喷发留下的地层差异。",
+            en: "Pyroclastic flow deposits from an eruption of Ground Crater around 3,300 years ago, divided into two distinct layers (Deposits 1 and 2)."
+          },
+          kids: {
+            ja: "約3,300年前、グラウンド火口から流れ下った火砕流のあとだよ。2つの層に分かれているのがわかるかな？",
+            zh: "约3,300年前Ground火口喷发留下的火碎流地层，仔细看能分成上下两层哦！",
+            en: "Formed by a pyroclastic flow from Ground Crater about 3,300 years ago—can you spot the two layers?"
+          },
+          lookStandard: {
+            ja: "上下2層（堆積物1・2）の境界や岩相の違いを見比べ、噴火の経緯をたどりましょう。",
+            zh: "对比上下两层（堆积物1与2）的分界与岩性差异，了解喷发演变的线索。",
+            en: "Compare the two layers (Deposits 1 and 2) to see how eruption phases differed."
+          },
+          lookKids: {
+            ja: "地層が2つに分かれている線を探してみよう！2回の出来事のサインがあるよ。",
+            zh: "找找看地层分成两层的分界线，那是不同时期喷发留下的印记！",
+            en: "Look for the boundary line splitting the two layers."
+          }
+        },
+        {
+          code: "006",
+          tag: { ja: "約500年前 · 最新溶岩", zh: "约500年前 · 最新熔岩", en: "~500 yrs ago · Youngest Lava" },
+          name: { ja: "溶岩の断面", zh: "熔岩断面", en: "Lava Cross Section" },
+          formal: { ja: "正式名：中央火口丘溶岩の露頭", zh: "正式名：中央火口丘溶岩の露頭", en: "Official: Central Cone Lava Outcrop" },
+          standard: {
+            ja: "約500年前の中央火口の活動で噴出した最も新しい溶岩です。基底から頂部までの断面を観察でき、溶岩がつくった岩石や流れた様子が理解できます。",
+            zh: "约500年前十胜岳中央火口活动喷出的最新熔岩。可观察从基底到顶部的完整断面，理解熔岩形成的岩石特征与流动状态。",
+            en: "The youngest lava from Central Cone activity ~500 years ago, exposing a full cross-section from base to top to reveal flow and cooling features."
+          },
+          kids: {
+            ja: "約500年前に流れた、十勝岳でいちばん新しい溶岩の断面だよ！下から上まで丸ごと見えるんだ。",
+            zh: "约500年前流出的最新熔岩剖面！从最底下到最顶上都能看得清清楚楚。",
+            en: "The newest lava flow on Mt. Tokachidake (~500 years old), showing its full profile from bottom to top."
+          },
+          lookStandard: {
+            ja: "溶岩の基底から頂部へかけての岩石の質感や割れ目の変化を観察してみましょう。",
+            zh: "观察熔岩从底部到顶部岩石质地与裂隙形态的变化，理解熔岩冷却凝固的过程。",
+            en: "Observe how rock texture and fractures change from the bottom base to the top surface."
+          },
+          lookKids: {
+            ja: "溶岩の「下側」と「上側」で、岩のようすがどう違うか見比べてみよう！",
+            zh: "比一比熔岩“下边”和“上边”的石头有什么不一样！",
+            en: "Compare how the rock looks near the bottom versus near the top."
+          }
+        },
+        {
+          code: "309",
+          tag: { ja: "GOAL · スタート地点へ帰着", zh: "终点 · 返回起点", en: "GOAL · Back to Start" },
+          name: { ja: "十勝岳望岳台防災シェルターへ戻る", zh: "返回十胜岳望岳台防灾掩体", en: "Return to Bogakudai Disaster Shelter" },
+          formal: { ja: "約1km（徒歩 約25分）でスタート地点へ", zh: "步行约1km（约25分钟）返回起点", en: "~1 km (~25 min walk) back to start" },
+          standard: {
+            ja: "約1km（徒歩約25分）歩いて望岳台防災シェルターへ戻ります。大正泥流・火砕流・溶岩断面の観察を振り返りながら散策を締めくくりましょう。",
+            zh: "步行约1公里（约25分钟）返回望岳台防灾掩体，回顾大正泥流、火碎流与熔岩断面的见闻。",
+            en: "Walk ~1 km (~25 minutes) back to the shelter and reflect on the mudflow, pyroclastic flow, and lava outcrop."
+          },
+          kids: {
+            ja: "約1km歩いてスタートのシェルターへゴール！火山タイムトラベルはどうだったかな？",
+            zh: "走完约1公里回到起点啦！今天的火山时空探险开心吗？",
+            en: "Walk ~1 km back to the shelter to finish—how was your volcano time-travel walk?"
+          },
+          lookStandard: {
+            ja: "帰り道でも周囲の地形や植生の変化を楽しみつつ、安全にゴールしましょう。",
+            zh: "返程途中留意周边地形与植被变化，平安返回起点。",
+            en: "Enjoy the view and surrounding terrain as you head safely back."
+          },
+          lookKids: {
+            ja: "最後の1kmも足元に気をつけて、みんなでゴールを目指そう！",
+            zh: "最后1公里也注意脚下安全，一起顺利到达终点吧！",
+            en: "Watch your step on the final stretch back to the finish!"
+          }
+        }
+      ]
+    },
+
+    B: {
+      theme: "#B84A27",
+      heroA: "#3A1E16",
+      heroB: "#21100B",
+      tab: { ja: "ものがたり2", zh: "物语2", en: "Story 2" },
+      kicker: {
+        ja: "Bコース · ヌッカクシ火口（通年可・冬スノーシュー）",
+        zh: "B路线 · 努卡库什火口（全年可走·冬季雪鞋）",
+        en: "COURSE B · Nukkaku Crater (Year-round / Snowshoes in Winter)"
+      },
+      title: {
+        ja: "【Bコース】十勝岳ものがたり2",
+        zh: "【B路线】十胜岳物语2",
+        en: "Course B: Mt. Tokachidake Story 2"
+      },
+      lead: {
+        ja: "十勝岳のヌッカクシ火口（安政火口）まで歩き、噴火の痕跡を見る散策コース。富良野岳方面の登山道はじめを歩きますがスニーカーで可。冬季はスノーシューでも楽しめます。",
+        zh: "前往十胜岳努卡库什火口（安政火口）观察喷发痕迹的散策路线。经过富良野岳方向登山道前段，穿运动鞋即可；冬季还可体验雪鞋漫步。",
+        en: "Walk to Nukkaku Crater (Ansei Crater) to see eruption traces along the lower Mt. Furano trail. Sneakers work in non-snow seasons; snowshoes add winter fun."
+      },
+      stats: [
+        { icon: "❄️", val: { ja: "通年可（冬雪靴）", zh: "全年可走（冬雪鞋）", en: "Year-Round" }, lbl: { ja: "スニーカーOK", zh: "运动鞋/雪鞋", en: "Sneakers / Snowshoes" } },
+        { icon: "⏱️", val: { ja: "徒歩 約80分", zh: "步行约80分钟", en: "~80 min walk" }, lbl: { ja: "片道1.6km＋往復", zh: "往返约3.2 km", en: "~3.2 km round trip" } },
+        { icon: "🌋", val: { ja: "火口＆風穴", zh: "火口与风穴", en: "Crater & Wind Cave" }, lbl: { ja: "小学生〜大人", zh: "小学生〜成人", en: "Kids & Adults" } }
+      ],
+      tip1: {
+        title: { ja: "👟 季節ごとの装備", zh: "👟 季节装备", en: "👟 Seasonal Gear" },
+        body: { ja: "無雪期はスニーカーでOK。冬季はスノーシューで夏とは違う景色を楽しめます。", zh: "无雪季穿运动鞋即可；冬季可穿雪鞋欣赏与夏季不同的雪景。", en: "Sneakers suffice in snow-free months; snowshoes open up winter scenery." }
+      },
+      tip2: {
+        title: { ja: "🏫 子ども・学校向け", zh: "🏫 亲子与学校研学", en: "🏫 Kids & Schools" },
+        body: { ja: "小学生向けメニューや、学校教育の野外学習プログラムとして準備可能です。", zh: "备有小学生体验菜单，也可作为学校野外学习课程准备。", en: "Includes kids' options and school field-study arrangements." }
+      },
+      walks: [
+        { ja: "🚶 移動：800m（徒歩 約20分）", zh: "🚶 前往下一站：800m（步行约20分钟）", en: "🚶 Next: 800m (~20 min walk)" },
+        { ja: "🚶 移動：800m（徒歩 約20分）", zh: "🚶 前往下一站：800m（步行约20分钟）", en: "🚶 Next: 800m (~20 min walk)" },
+        { ja: "🚶 帰路：1.6km（徒歩 約40分）", zh: "🚶 返回起点：1.6km（步行约40分钟）", en: "🚶 Return: 1.6km (~40 min walk)" },
+        { ja: "🚶 温泉エリア周辺確認", zh: "🚶 温泉区周边整理", en: "🚶 Hot spring area wrap-up" }
+      ],
+      mapNodes: [
+        { x: 58, y: 142, label: { ja: "十勝岳温泉", zh: "十胜岳温泉", en: "Onsen" }, color: "#B84A27" },
+        { x: 155, y: 82, label: { ja: "バケモノ岩・風穴", zh: "妖怪岩与风穴", en: "Wind Cave" }, color: "#257396" },
+        { x: 278, y: 58, label: { ja: "ヌッカクシ火口", zh: "努卡库什火口", en: "Nukkaku Crater" }, color: "#D8573B" },
+        { x: 235, y: 146, label: { ja: "十勝岳温泉へ帰着", zh: "返回十胜岳温泉", en: "Back to Onsen" }, color: "#2B6E4E" }
+      ],
+      spots: [
+        {
+          code: "030",
+          tag: { ja: "START · 温泉と熱源", zh: "起点 · 温泉与地热", en: "START · Hot Spring & Heat" },
+          name: { ja: "十勝岳温泉", zh: "十胜岳温泉", en: "Tokachidake Onsen" },
+          formal: { ja: "正式名：十勝岳温泉", zh: "正式名：十勝岳温泉", en: "Official: Tokachidake Onsen" },
+          standard: {
+            ja: "ヌッカクシ火口の熱で生成された温泉と考えられており、温泉水が地形に沿って地下の浅い部分を流れ下っています。",
+            zh: "普遍认为是由努卡库什火口的热量生成的温泉，温泉水顺着地形在地下较浅层向下流动。",
+            en: "Thought to be heated by Nukkaku Crater, with thermal water flowing down through shallow subsurface layers along the terrain."
+          },
+          kids: {
+            ja: "ヌッカクシ火口のあったかいパワーで作られた温泉だよ！地面の下の浅いところを流れてきているんだ。",
+            zh: "由努卡库什火口的热量孕育出的温泉！温泉水顺着浅层地下一路流下来。",
+            en: "Warm spring water heated by Nukkaku Crater, flowing down just beneath the ground!"
+          },
+          lookStandard: {
+            ja: "周辺の地形勾配と火口との位置関係を意識しながら、温泉の成り立ちを想像してみましょう。",
+            zh: "结合周边坡度与火口的位置关系，思考浅层地下热水的流动路径。",
+            en: "Relate the slope and elevation to how thermal water moves downhill underground."
+          },
+          lookKids: {
+            ja: "山の上の火口から、どうやって温泉があたたかくなるか考えてみよう！",
+            zh: "想一想，山上的火口是怎样让温泉水变暖的呢？",
+            en: "Think about how heat from the crater above warms the spring water."
+          }
+        },
+        {
+          code: "010",
+          tag: { ja: "崖錐の冷気スポット", zh: "岩屑坡冷风穴", en: "Talus Wind Cave" },
+          name: { ja: "バケモノ岩と風穴", zh: "妖怪岩与风穴", en: "Bakemono-iwa & Wind Cave" },
+          formal: { ja: "正式名：化物岩の崖錐における風穴", zh: "正式名：化物岩の崖錐における風穴", en: "Official: Wind Cave in Bakemono-iwa Talus" },
+          standard: {
+            ja: "上ホロカメットク山や上富良野岳の北西側の切り立った崖「化物岩」の下部、崩落した岩が堆積した崖錐（がいすい）に見られる風穴です。",
+            zh: "位于上霍罗卡梅托库山与上富良野岳西北侧陡峭岩壁“化物岩”下方、由落石堆积而成的岩屑坡（崖锥）中的风穴。",
+            en: "A wind cave within the talus slope of fallen rock beneath the steep cliff of Bakemono-iwa on the northwest flank of Mt. Kamihorokamettoku and Mt. Kamifurano."
+          },
+          kids: {
+            ja: "「化物岩」という迫力ある岩の下にたまった石のすき間から、ひんやりした風が吹いてくる不思議な場所だよ。",
+            zh: "在气势十足的“化物岩”下方落石堆积的缝隙间，会吹出凉爽的风，非常奇妙！",
+            en: "Cool air moves through spaces among fallen rocks below the dramatic Bakemono-iwa cliff."
+          },
+          lookStandard: {
+            ja: "切り立った崖と足元の角張った岩塊の重なり、空気の流れや温度変化に注目しましょう。",
+            zh: "观察陡峭岩壁与脚下棱角分明的碎石堆积，留意缝隙间的气流与体感变化。",
+            en: "Observe the steep cliff above, angular talus rocks below, and local airflow."
+          },
+          lookKids: {
+            ja: "石と石のすき間から、冷たい風が感じてとれるかな？そっと手をかざしてみよう。",
+            zh: "能感受到石头缝隙吹出的凉风吗？伸手轻轻感受一下吧！",
+            en: "See if you can feel a cool breeze coming from between the rocks."
+          }
+        },
+        {
+          code: "004",
+          tag: { ja: "谷間に広がる火口", zh: "群山环抱的火口", en: "Valley Crater" },
+          name: { ja: "ヌッカクシ火口", zh: "努卡库什火口", en: "Nukkaku Crater" },
+          formal: { ja: "正式名：ヌッカクシ火口（安政火口）", zh: "正式名：ヌッカクシ火口（安政火口）", en: "Official: Nukkaku Crater (Ansei Crater)" },
+          standard: {
+            ja: "ヌッカクシ富良野川最上流部、三段山・上ホロカメットク山・上富良野岳に囲まれる谷間がヌッカクシ火口です。「安政火口」とも呼ばれますが、安政年間に噴火した証拠は見つかっていません。",
+            zh: "位于努卡库什富良野川最上游，被三段山、上霍罗卡梅托库山与上富良野岳环绕的山谷即为努卡库什火口。虽被称为“安政火口”，但尚未发现安政年间喷发的证据。",
+            en: "Situated at the headwaters of the Nukkaku-Furano River amid Mt. Sandan, Mt. Kamihorokamettoku, and Mt. Kamifurano; also called Ansei Crater, though no eruption evidence from the Ansei era has been found."
+          },
+          kids: {
+            ja: "3つの山に囲まれた谷間にある火口だよ。「安政火口」ともよばれるけれど、安政のころに噴火したしょうこは見つかっていないんだ。",
+            zh: "被三座山包围的山谷里的火口！虽然叫“安政火口”，但还没有找到安政年间喷发的证据哦。",
+            en: "A crater nestled between three peaks—called Ansei Crater, though no eruption evidence from that era has been found."
+          },
+          lookStandard: {
+            ja: "周囲の山々に囲まれた地形と、火口の名前・歴史的背景の違いを整理して観察しましょう。",
+            zh: "结合三面环山的地形，对比火口名称与实际地质考证之间的有趣差异。",
+            en: "Take in the surrounding peaks and note the distinction between the nickname and geological evidence."
+          },
+          lookKids: {
+            ja: "まわりにどんな山が見えるかな？地形のスケッチや写真で残してみよう！",
+            zh: "看看周围有哪些山峰环绕着这里？拍张照或画下来吧！",
+            en: "Look around at the enclosing peaks and capture the view."
+          }
+        },
+        {
+          code: "030",
+          tag: { ja: "GOAL · 1.6km（徒歩約40分）帰着", zh: "终点 · 步行约1.6km返回", en: "GOAL · ~1.6 km (~40 min) Return" },
+          name: { ja: "十勝岳温泉へ戻る", zh: "返回十胜岳温泉", en: "Return to Tokachidake Onsen" },
+          formal: { ja: "正式名：十勝岳温泉（帰着）", zh: "正式名：十勝岳温泉（帰着）", en: "Official: Tokachidake Onsen (Return)" },
+          standard: {
+            ja: "約1.6km（徒歩約40分）歩いて十勝岳温泉へ戻ります。火口と温泉・風穴のつながりを振り返りましょう。",
+            zh: "步行约1.6公里（约40分钟）返回十胜岳温泉，回顾火口、风穴与温泉之间的自然联系。",
+            en: "Walk ~1.6 km (~40 minutes) back to Tokachidake Onsen and connect crater heat with the springs and wind cave."
+          },
+          kids: {
+            ja: "約1.6km歩いて十勝岳温泉へ戻ろう！季節ごとの火山のすがたを楽しめたかな？",
+            zh: "走约1.6公里回到十胜岳温泉！感受到了这座火山的独特魅力吗？",
+            en: "Walk ~1.6 km back to the hot spring area and wrap up your crater walk!"
+          },
+          lookStandard: {
+            ja: "帰り道も足元の状態に気をつけながら、火山地形の広がりを体感しましょう。",
+            zh: "返程途中注意脚下路面，再次感受火山地形的开阔尺度。",
+            en: "Watch your footing on the return walk while taking in the mountain scenery."
+          },
+          lookKids: {
+            ja: "帰るまでが探検！安全に気をつけて歩いて帰ろう。",
+            zh: "平安走回起点才算大功告成，一起加油吧！",
+            en: "Safe steps all the way back to the finish!"
+          }
+        },
+        {
+          code: "LOG",
+          tag: { ja: "SUMMARY · コース記録", zh: "小结 · 路线回顾", en: "SUMMARY · Route Recap" },
+          name: { ja: "ものがたり2 観察まとめ", zh: "物语2 观察小结", en: "Story 2 Field Recap" },
+          formal: { ja: "温泉 → バケモノ岩と風穴 → ヌッカクシ火口 → 温泉", zh: "温泉 → 妖怪岩与风穴 → 努卡库什火口 → 温泉", en: "Onsen → Wind Cave → Nukkaku Crater → Onsen" },
+          standard: {
+            ja: "温泉の熱源・崖錐の風穴・谷間の火口という3つの要素がつながるコースです。季節を変えて再訪すると新たな発見があります。",
+            zh: "串联起温泉热源、岩屑坡风穴与山谷火口的路线；不同季节来访都能看到截然不同的景致。",
+            en: "Links thermal spring heat, talus wind cave airflow, and crater terrain across changing seasons."
+          },
+          kids: {
+            ja: "火口・風穴・温泉の3つがつながっていたね！また別の季節にも遊びに来てみよう。",
+            zh: "火口、风穴和温泉原来是连在一起的！换个季节再来玩一次吧。",
+            en: "The crater, wind cave, and hot springs are all part of one big mountain story!"
+          },
+          lookStandard: {
+            ja: "ガイドを希望される場合は十勝岳ジオパーク推進協議会へお問い合わせください。",
+            zh: "如需向导服务，请联系十胜岳ジオパーク推進協議会。",
+            en: "Contact the Tokachidake Geopark Promotion Council if you would like a guide."
+          },
+          lookKids: {
+            ja: "見つけたことを家族や友だちに話してみよう！",
+            zh: "把今天看到的有趣现象讲给家人和朋友听吧！",
+            en: "Share what you discovered with family and friends!"
+          }
+        }
+      ]
+    },
+
+    C: {
+      theme: "#8C5A2B",
+      heroA: "#382617",
+      heroB: "#1F150C",
+      tab: { ja: "泥流と復興", zh: "泥流与复兴", en: "Lahars & Revival" },
+      kicker: {
+        ja: "Cコース · 火山災害と復興（サイクリング可）",
+        zh: "C路线 · 火山灾害与复兴（支持骑行）",
+        en: "COURSE C · Disaster & Recovery (Cycling Friendly)"
+      },
+      title: {
+        ja: "【Cコース】泥流地帯を切り拓く",
+        zh: "【C路线】开拓泥流地带",
+        en: "Course C: Pioneering the Lahar Zone"
+      },
+      lead: {
+        ja: "十勝岳の火山災害と復興を見る散策コース。上富良野市街入口の上富良野開拓記念館からスタートし、三浦綾子の小説「泥流地帯」「続・泥流地帯」ゆかりの歩みもたどります。一部未舗装路がありますがサイクリングでも楽しめます。",
+        zh: "了解十胜岳火山灾害与复兴历程的路线。从上富良野开拓纪念馆出发，结合三浦绫子小说《泥流地帯》《続・泥流地帯》的故事了解开垦与灾后重建；含部分未铺装路段，也可骑行体验。",
+        en: "Explore volcanic disaster and recovery starting from Kamifurano Pioneer Museum, connected to Ayako Miura's novels Mudflow Zone & Sequel. Partly unpaved; cycling is also possible."
+      },
+      stats: [
+        { icon: "🚲", val: { ja: "散策＆自転車可", zh: "徒步/骑行均可", en: "Walk or Bike" }, lbl: { ja: "一部未舗装あり", zh: "含部分未铺装路", en: "Some unpaved paths" } },
+        { icon: "📖", val: { ja: "「泥流地帯」", zh: "《泥流地帯》文学", en: "Literary History" }, lbl: { ja: "開拓と復興の歩み", zh: "开垦与灾后复兴", en: "Pioneering & revival" } },
+        { icon: "⚠️", val: { ja: "荒天時不可", zh: "恶劣天气暂停", en: "Fair Weather Only" }, lbl: { ja: "草分・日新エリア", zh: "草分・日新一带", en: "Kusawake & Nisshin" } }
+      ],
+      tip1: {
+        title: { ja: "🚲 移動方法と路面", zh: "🚲 交通方式与路况", en: "🚲 Transport & Surface" },
+        body: { ja: "散策のほかサイクリングでも楽しめますが、一部に未舗装道路があります。", zh: "可徒步也可骑行体验，但路线中包含部分未铺装道路，请注意安全。", en: "Enjoyable by foot or bicycle, though sections include unpaved road surfaces." }
+      },
+      tip2: {
+        title: { ja: "📚 文学と歴史の背景", zh: "📚 历史与文学背景", en: "📚 History & Literature" },
+        body: { ja: "草分地区の開拓史や、小説『泥流地帯』の舞台となった地域の歩みを学べます。", zh: "可深入了解草分地区的开垦历史以及小说《泥流地帯》背后的时代故事。", en: "Traces settlement history in Kusawake and settings linked to Mudflow Zone." }
+      },
+      walks: [
+        { ja: "🚗 移動：2.8km（車 約4分）", zh: "🚗 前往下一站：2.8km（驾车约4分钟）", en: "🚗 Next: 2.8 km (~4 min drive)" },
+        { ja: "🚗 移動：2km（車 約15分）", zh: "🚗 前往下一站：2km（驾车约15分钟）", en: "🚗 Next: 2 km (~15 min drive)" },
+        { ja: "🚗 移動：6.6km（車 約10分）", zh: "🚗 前往下一站：6.6km（驾车约10分钟）", en: "🚗 Next: 6.6 km (~10 min drive)" },
+        { ja: "🚗 移動：600m（車 約1分）", zh: "🚗 返回起点：600m（驾车约1分钟）", en: "🚗 Return: 600 m (~1 min drive)" }
+      ],
+      mapNodes: [
+        { x: 56, y: 136, label: { ja: "開拓歴史広場", zh: "开拓历史广场", en: "Pioneer Plaza" }, color: "#8C5A2B" },
+        { x: 148, y: 58, label: { ja: "流れてきた巨岩", zh: "冲来的巨岩", en: "Transported Boulder" }, color: "#D8573B" },
+        { x: 265, y: 66, label: { ja: "日新尋常小跡", zh: "日新寻常小旧址", en: "Nisshin School Site" }, color: "#257396" },
+        { x: 274, y: 144, label: { ja: "大正泥流の地層", zh: "大正泥流地层", en: "Lahar Stratum" }, color: "#C97A1E" }
+      ],
+      spots: [
+        {
+          code: "207",
+          tag: { ja: "START · 草分地区", zh: "起点 · 草分地区", en: "START · Kusawake Area" },
+          name: { ja: "上富良野町開拓歴史広場", zh: "上富良野町开拓历史广场", en: "Kamifurano Pioneer History Plaza" },
+          formal: { ja: "正式名：上富良野町開拓歴史広場", zh: "正式名：上富良野町開拓歴史広場", en: "Official: Kamifurano Pioneer History Plaza" },
+          standard: {
+            ja: "富良野盆地開拓の端緒となった草分地区にあり、大正泥流の被災地でもあります。上富良野開拓記念館、草分神社、『泥流地帯』文学碑があります。",
+            zh: "位于富良野盆地开垦起点的草分地区，也是大正泥流受灾地。广场内设有上富良野开拓纪念馆、草分神社及《泥流地帯》文学碑。",
+            en: "Located in Kusawake—where basin settlement began and where the Taisho Mudflow struck—featuring the Pioneer Museum, Kusawake Shrine, and Mudflow Zone monument."
+          },
+          kids: {
+            ja: "富良野の開拓がはじまった場所だよ。記念館や神社、『泥流地帯』の文学碑があって、昔の人のがんばりを知れるんだ。",
+            zh: "这里是富良野开垦起步的地方！有纪念馆、神社和《泥流地帯》文学碑，能了解先辈们的故事。",
+            en: "Where settlement in the Furano Basin started, with a museum, shrine, and literary monument."
+          },
+          lookStandard: {
+            ja: "開拓記念館の展示や草分神社、『泥流地帯』文学碑を見比べ、開拓と災害の歴史をたどりましょう。",
+            zh: "结合开拓纪念馆、草分神社与文学碑，梳理当地开垦与受灾的双重历史。",
+            en: "Explore the museum exhibits, shrine, and monument to connect settlement with disaster history."
+          },
+          lookKids: {
+            ja: "『泥流地帯』の文学碑や神社のまわりを歩いて、昔の町の様子を想像してみよう！",
+            zh: "走一走《泥流地帯》文学碑和神社周边，想象过去小镇的样子吧！",
+            en: "Walk around the monument and shrine to picture how life was here long ago."
+          }
+        },
+        {
+          code: "205",
+          tag: { ja: "1926年 大正泥流の巨礫", zh: "1926年 大正泥流巨砾", en: "1926 Lahar Boulder" },
+          name: { ja: "流れてきた巨岩", zh: "冲来的巨岩", en: "Transported Boulder" },
+          formal: { ja: "正式名：十勝岳爆発記念碑の巨岩", zh: "正式名：十勝岳爆発記念碑の巨岩", en: "Official: Tokachidake Eruption Monument Boulder" },
+          standard: {
+            ja: "1926年（大正15年）5月24日の大正泥流で流されてきた巨岩です。もとは約30m南西の道路縁にありましたが、駐車場整備の際に地中から抜き出されました。",
+            zh: "1926年（大正15年）5月24日大正泥流冲至此处的巨岩。原本位于西南约30米的路缘，后在整修爆发纪念碑停车场时从地下掘出。",
+            en: "A massive boulder carried by the May 24, 1926 mudflow; originally near the road edge ~30m southwest before being unearthed during parking lot work."
+          },
+          kids: {
+            ja: "1926年の泥流でここまで流れてきた大きな岩だよ！もとは近くの道ばたの地面の中にうもれていたんだ。",
+            zh: "1926年泥流冲到这里的大石头！原本埋在西南约30米路边的土里。",
+            en: "A giant rock carried here by the 1926 mudflow and later uncovered near the parking area."
+          },
+          lookStandard: {
+            ja: "山麓から遠く離れた地点まで巨岩が運ばれた事実から、泥流の規模と到達範囲を実感できます。",
+            zh: "从远离山麓的平缓地带竟能冲来如此巨岩，直观体现了泥流的波及范围与力量。",
+            en: "Reflect on how far such a large boulder traveled from the volcano slopes."
+          },
+          lookKids: {
+            ja: "こんなに大きな岩が、水のちからで流れてきたなんてびっくりだよね！",
+            zh: "这么大的石头竟然被泥流冲到了这里，是不是很惊人？",
+            en: "Amazing how a flow of mud and water could move a rock this big!"
+          }
+        },
+        {
+          code: "203",
+          tag: { ja: "小説「泥流地帯」ゆかりの地", zh: "小说《泥流地帯》渊源地", en: "Mudflow Zone Literary Site" },
+          name: { ja: "日新尋常小学校あと", zh: "日新寻常小学旧址", en: "Former Nisshin Elementary Site" },
+          formal: { ja: "正式名：旧日新尋常小学校跡", zh: "正式名：旧日新尋常小学校跡", en: "Official: Former Nisshin Elementary School Site" },
+          standard: {
+            ja: "三浦綾子の小説「泥流地帯」の主人公・拓一・耕作兄弟が通った学校が日新尋常小学校（小説では「日進」）です。1911年（明治44年）に村の農家のために開校しました。",
+            zh: "三浦绫子小说《泥流地帯》主人公拓一、耕作兄弟就读的学校即为日新寻常小学校（小说中写作“日进”），创办于1911年（明治44年）。",
+            en: "Linked to Takuichi and Kosaku in Ayako Miura's novel Mudflow Zone (spelled 'Nisshin' in the book); founded in 1911 for local farming families."
+          },
+          kids: {
+            ja: "小説『泥流地帯』に出てくる兄弟が通った学校のあとだよ。1911年（明治44年）に、まわりの農家の人たちのために作られたんだ。",
+            zh: "小说《泥流地帯》里两兄弟上过学的学校旧址！1911年（明治44年）为当地农户孩子们开办。",
+            en: "Site of the 1911 school connected to the brothers' story in Mudflow Zone."
+          },
+          lookStandard: {
+            ja: "明治期の開拓集落と教育の歩み、そして文学作品に描かれた暮らしの背景を重ねてみましょう。",
+            zh: "结合明治时期开垦村落的历史，体会文学作品背后真实的生活与时代记忆。",
+            en: "Connect early rural schooling history with the everyday life portrayed in literature."
+          },
+          lookKids: {
+            ja: "100年以上前の学校があった場所を歩いて、昔の子どもたちのくらしを思ってみよう。",
+            zh: "走一走一百多年前曾有学校的土地，想象当时孩子们的生活。",
+            en: "Imagine what school life was like more than a century ago."
+          }
+        },
+        {
+          code: "011",
+          tag: { ja: "爆発後30〜50分で市街へ", zh: "喷发后30〜50分钟抵达", en: "Reached Town in 30–50 Min" },
+          name: { ja: "大正泥流の地層", zh: "大正泥流地层", en: "Taisho Mudflow Stratum" },
+          formal: { ja: "正式名：草分の大正泥流堆積物", zh: "正式名：草分の大正泥流堆積物", en: "Official: Kusawake Taisho Mudflow Deposit" },
+          standard: {
+            ja: "1926年5月24日の噴火で融雪を伴う泥流が発生し、爆発後30〜50分で上富良野市街まで流れ下りました。草分地区に残る当時の堆積物層を観察できます。",
+            zh: "1926年5月24日喷发引发融雪型泥流，喷发后仅30〜50分钟便冲至上富良野市区。此处可观察草分地区留存的泥流堆积地层。",
+            en: "The May 24, 1926 snowmelt mudflow reached Kamifurano town within 30–50 minutes of eruption; this deposit preserves that rapid event in Kusawake."
+          },
+          kids: {
+            ja: "噴火してからたった30〜50分で、ふもとの町まで泥流が流れ下ったんだよ。そのときの地層がここに残っているんだ。",
+            zh: "火山喷发后短短30〜50分钟，泥流就冲到了山脚小镇，当时留下的地层就藏在这里。",
+            en: "The mudflow reached town in just 30–50 minutes after eruption, leaving this deposit layer behind."
+          },
+          lookStandard: {
+            ja: "泥流が到達するまでの時間スケールと、堆積物が残す地質記録の意味を考えましょう。",
+            zh: "结合“30〜50分钟”的时间跨度，思考地层记录对理解火山灾害与防灾的意义。",
+            en: "Consider the 30–50 minute travel time and what the deposit tells us about volcanic hazards."
+          },
+          lookKids: {
+            ja: "地層を観察して、自然の力と昔の人のふっかつの歴史を感じてみよう！",
+            zh: "看一看这片地层，感受大自然的力量与人们重建家园的坚韧。",
+            en: "Look closely at the layer and think about nature's power and community recovery."
+          }
+        },
+        {
+          code: "207",
+          tag: { ja: "GOAL · 開拓歴史広場へ帰着", zh: "终点 · 返回开拓历史广场", en: "GOAL · Back to Pioneer Plaza" },
+          name: { ja: "上富良野町開拓歴史広場へ戻る", zh: "返回上富良野町开拓历史广场", en: "Return to Pioneer History Plaza" },
+          formal: { ja: "正式名：上富良野町開拓歴史広場（帰着）", zh: "正式名：上富良野町開拓歴史広場（帰着）", en: "Official: Kamifurano Pioneer History Plaza (Return)" },
+          standard: {
+            ja: "草分の大正泥流堆積物から約600m（車で約1分）で上富良野町開拓歴史広場へ戻ります。災害の歴史と復興の歩みを振り返りましょう。",
+            zh: "从草分大正泥流地层出发约600米（驾车约1分钟）返回上富良野町开拓历史广场，回顾灾害历史与重建历程。",
+            en: "Return ~600 m (~1 min drive) to Kamifurano Pioneer History Plaza to wrap up the story of hazard and recovery."
+          },
+          kids: {
+            ja: "開拓歴史広場にもどってゴール！災害をのりこえてきた町の歴史がわかったね。",
+            zh: "回到开拓历史广场完成打卡！我们知道了小镇是如何克服灾害、一步步走过来的。",
+            en: "Back at the plaza to finish—now you know how the community rebuilt after the mudflow!"
+          },
+          lookStandard: {
+            ja: "防災・減災の視点から、現在の街並みと過去の泥流記録を見比べてみましょう。",
+            zh: "从防灾减灾的角度，将当下的城镇风貌与过往的泥流记录联系起来。",
+            en: "Connect past mudflow records with today's townscape and disaster awareness."
+          },
+          lookKids: {
+            ja: "今日の探検でいちばん心に残った場所をふりかえってみよう！",
+            zh: "想一想今天探险中让你印象最深的一站吧！",
+            en: "Think back to the stop that stood out most to you today."
+          }
+        }
+      ]
+    },
+
+    D: {
+      theme: "#257396",
+      heroA: "#1A3542",
+      heroB: "#0E2029",
+      tab: { ja: "森と火山", zh: "森林与火山", en: "Forest & Volcano" },
+      kicker: {
+        ja: "Dコース · 白金温泉〜原生林〜白ひげの滝（雨天可）",
+        zh: "D路线 · 白金温泉〜原生林〜白胡子瀑布（雨天可走）",
+        en: "COURSE D · Shirogane Onsen & Forest (Rain OK)"
+      },
+      title: {
+        ja: "【Dコース】森を歩き火山を知る",
+        zh: "【D路线】走入森林认识火山",
+        en: "Course D: Walk the Forest, Know the Volcano"
+      },
+      lead: {
+        ja: "十勝岳山麓の森をめぐり、火山と共生する動植物を見る散策コース。森の散策と火山学習の両方が楽しめ、小学生向けメニューや学校野外学習にも対応。雨天でも楽しめます。",
+        zh: "走入十胜岳山麓森林，观察与火山共生的动植物。兼顾森林漫步与火山科普，备有小学生体验菜单与学校野外研学方案，雨天也可体验。",
+        en: "Explore forests on the lower volcano slopes and see flora and fauna living alongside volcanism. Includes kids' and school options, and runs even on rainy days."
+      },
+      stats: [
+        { icon: "🌧️", val: { ja: "雨天でも可", zh: "雨天也可体验", en: "Rain OK" }, lbl: { ja: "森＆火山を学ぶ", zh: "森林与火山双体验", en: "Forest + volcano" } },
+        { icon: "🌲", val: { ja: "原生林＆滝", zh: "原生林与瀑布", en: "Forest & Falls" }, lbl: { ja: "針葉樹・広葉樹", zh: "针阔混交林", en: "Mixed native woods" } },
+        { icon: "🏛️", val: { ja: "拠点施設ヴォルガ", zh: "火山砂防信息中心", en: "Volga Center" }, lbl: { ja: "小学生〜大人", zh: "小学生〜成人", en: "Kids & Adults" } }
+      ],
+      tip1: {
+        title: { ja: "🌧️ 雨天と歩きやすさ", zh: "🌧️ 雨天与路面提示", en: "🌧️ Rain & Footing" },
+        body: { ja: "雨天でも楽しめるコースです。階段（286段区間あり）や濡れた路面にはご注意ください。", zh: "雨天也可体验；经过台阶（含286级台阶路段）时请注意脚下防滑。", en: "Enjoyable in the rain; take care on steps (including a 286-step section) and damp paths." }
+      },
+      tip2: {
+        title: { ja: "🏫 子ども・学校向け", zh: "🏫 亲子与学校研学", en: "🏫 Kids & Schools" },
+        body: { ja: "小学生向けメニューや、学校教育の野外学習プログラムとして準備可能です。", zh: "备有小学生体验菜单，也可作为学校野外学习课程准备。", en: "Includes kids' options and school field-study arrangements." }
+      },
+      walks: [
+        { ja: "🚶 移動：1km（徒歩 約12分）", zh: "🚶 前往下一站：1km（步行约12分钟）", en: "🚶 Next: 1 km (~12 min walk)" },
+        { ja: "🚶 移動：1.7km（徒歩 約20分）", zh: "🚶 前往下一站：1.7km（步行约20分钟）", en: "🚶 Next: 1.7 km (~20 min walk)" },
+        { ja: "🚶 移動：階段286段（徒歩 約10分）", zh: "🚶 前往下一站：台阶286级（步行约10分钟）", en: "🚶 Next: 286 steps (~10 min walk)" },
+        { ja: "🚶 帰路：階段286段（徒歩 約10分）", zh: "🚶 返回起点：台阶286级（步行约10分钟）", en: "🚶 Return: 286 steps (~10 min walk)" }
+      ],
+      mapNodes: [
+        { x: 56, y: 142, label: { ja: "白金温泉", zh: "白金温泉", en: "Shirogane Onsen" }, color: "#257396" },
+        { x: 142, y: 66, label: { ja: "小松原原生林", zh: "小松原原生林", en: "Komatsubara Forest" }, color: "#2B6E4E" },
+        { x: 256, y: 58, label: { ja: "白ひげの滝", zh: "白胡子瀑布", en: "Shirahige Falls" }, color: "#3898C7" },
+        { x: 286, y: 138, label: { ja: "ヴォルガ", zh: "砂防中心Volga", en: "Volga Center" }, color: "#C97A1E" }
+      ],
+      spots: [
+        {
+          code: "031",
+          tag: { ja: "START · 復興と再生の温泉", zh: "起点 · 灾后重生的温泉", en: "START · Rebuilt Hot Spring" },
+          name: { ja: "白金温泉", zh: "白金温泉", en: "Shirogane Onsen" },
+          formal: { ja: "正式名：白金温泉", zh: "正式名：白金温泉", en: "Official: Shirogane Onsen" },
+          standard: {
+            ja: "かつて畠山温泉がありましたが大正泥流により破壊されました。その後1950年からボーリング調査を行って再度温泉を発見し、1988〜89年噴火後にも歩みを重ねてきました。",
+            zh: "原为畠山温泉，曾遭大正泥流摧毁。1950年起通过钻探调查重新发现温泉，并在1988〜89年喷发后持续发展至今。",
+            en: "Originally Hatakeyama Onsen before being destroyed by the Taisho Mudflow; rediscovered via drilling from 1950 and continuing through post-1988–89 eruption history."
+          },
+          kids: {
+            ja: "むかしの温泉は大正泥流でこわれてしまったけれど、1950年からの調査でまた温泉が見つかって今の白金温泉になったんだよ。",
+            zh: "以前的温泉曾被大正泥流破坏，1950年起经过调查又重新找到了温泉，成了现在的白金温泉。",
+            en: "An earlier spring was lost to the Taisho Mudflow, then rediscovered through drilling from 1950."
+          },
+          lookStandard: {
+            ja: "火山災害の履歴と温泉資源の再生・活用の歴史に注目しながら出発しましょう。",
+            zh: "在了解火山灾害历史的同时，留意温泉资源的重新发现与守护历程。",
+            en: "Note how the spring area was rediscovered and sustained alongside volcanic history."
+          },
+          lookKids: {
+            ja: "温泉のまわりの空気や建物のようすを見ながら、復興の歴史を思ってみよう！",
+            zh: "一边感受温泉周边的氛围，一边了解它重新焕发生机的故事吧！",
+            en: "Take in the surroundings as you start the walk through forest and falls."
+          }
+        },
+        {
+          code: "102",
+          tag: { ja: "針葉樹＆広葉樹の混交林", zh: "针阔混交原生林", en: "Mixed Native Forest" },
+          name: { ja: "小松原原生林", zh: "小松原原生林", en: "Komatsubara Primeval Forest" },
+          formal: { ja: "正式名：小松原原生林", zh: "正式名：小松原原生林", en: "Official: Komatsubara Primeval Forest" },
+          standard: {
+            ja: "北海道中央部の典型的な森林で、トドマツ・エゾマツ・アカエゾマツなどの針葉樹と、ドロノキ・シラカンバ・ダケカンバ・ミズナラなどの広葉樹が混交しています。",
+            zh: "北海道中部典型的原生林，汇集了冷杉、鱼鳞云杉、红鱼鳞云杉等针叶树，以及杨树、白桦、岳桦、水楢等阔叶树。",
+            en: "A classic central Hokkaido forest mixing conifers (Sakhalin fir, Yezo spruce, red spruce) with broadleaves (poplar, white birch, Erman's birch, Mongolian oak)."
+          },
+          kids: {
+            ja: "トドマツやエゾマツみたいな針葉樹と、シラカンバやミズナラなどの広葉樹がいっしょに育つ森だよ。どんな木があるかな？",
+            zh: "冷杉、云杉等针叶树和白桦、水楢等阔叶树长在一起的森林！看看都有哪些树吧？",
+            en: "A forest where conifers and broadleaf trees like birch and oak grow side by side."
+          },
+          lookStandard: {
+            ja: "樹皮の色や葉の形の違いを見比べ、火山山麓の森林植生の多様性を観察しましょう。",
+            zh: "对比树皮色泽与叶片形态的差异，感受火山山麓森林植被的丰富层次。",
+            en: "Compare bark textures and leaf shapes across different tree species in the forest."
+          },
+          lookKids: {
+            ja: "木のかわ（樹皮）の色や手ざわりを比べてみよう！白っぽい木やごつごつした木があるよ。",
+            zh: "比一比树皮的颜色和摸起来的感觉！有白色的白桦，也有粗糙的树皮。",
+            en: "Compare different tree trunks—smooth, pale birch or rugged bark!"
+          }
+        },
+        {
+          code: "018",
+          tag: { ja: "崖の途中から湧き出す滝", zh: "从岩壁中途涌出的瀑布", en: "Waterfall Emerging Mid-Cliff" },
+          name: { ja: "白ひげの滝", zh: "白胡子瀑布", en: "Shirahige Falls" },
+          formal: { ja: "正式名：白金白ひげの滝", zh: "正式名：白金白ひげの滝", en: "Official: Shirogane Shirahige Falls" },
+          standard: {
+            ja: "白金温泉中央部、美瑛川にかかる白金橋から上流側右手に望める滝です。滝の水の多くは崖の途中から流れ出ており、地下水の湧出と地形の関係を物語っています。",
+            zh: "位于白金温泉中心、美瑛川白金桥上游右侧可望见的瀑布。瀑布水流多从岩壁中途涌出，展现了地下水出露与火山地层的密切关系。",
+            en: "Viewed upstream to the right from Shirahige Bridge over the Biei River; much of its water emerges partway down the cliff, highlighting groundwater flow."
+          },
+          kids: {
+            ja: "白金橋から見える滝だよ！水が崖のてっぺんだけでなく、途中からもわき出しているのが特徴なんだ。",
+            zh: "从白金桥就能看到的瀑布！水流不只从上面流下，还从岩壁中途涌出来，像白胡须一样。",
+            en: "Look at how water streams out partway down the cliff face as well as from above!"
+          },
+          lookStandard: {
+            ja: "白金橋からの眺望で、崖の途中から流れ落ちる水流と渓谷の地形を観察しましょう。",
+            zh: "从白金桥方向望去，观察从岩壁中途涌出的水流与下方美瑛川溪谷的地形。",
+            en: "Observe the water emerging along the cliff face and flowing into the gorge below."
+          },
+          lookKids: {
+            ja: "どこから水が出ているかよく見てみよう！白いしぶきがきれいだね。",
+            zh: "仔细看看水是从哪里涌出来的，白色的水花是不是很美？",
+            en: "Watch closely where the water pours out and splashes below."
+          }
+        },
+        {
+          code: "401",
+          tag: { ja: "拠点施設 · ストーリー1を学ぶ", zh: "据点设施 · 了解故事1", en: "Hub Facility · Story 1" },
+          name: { ja: "ヴォルガ（十勝岳火山砂防情報センター）", zh: "Volga（十胜岳火山砂防信息中心）", en: "Volga (Tokachidake Sabo Info Center)" },
+          formal: { ja: "正式名：十勝岳火山砂防情報センター（ヴォルガ）", zh: "正式名：十勝岳火山砂防情報センター（ヴォルガ）", en: "Official: Tokachidake Volcano Sabo Information Center (Volga)" },
+          standard: {
+            ja: "十勝岳ジオパークのストーリー1「北海道の屋根 十勝岳ものがたり」を学べる拠点施設で、火山活動や災害・火山泥流に関する情報を発信しています。",
+            zh: "可学习十胜岳地质公园故事1“北海道的屋脊 十胜岳物语”的据点设施，发布火山活动、灾害与火山泥流等相关信息。",
+            en: "A hub facility for Story 1 ('Roof of Hokkaido: Story of Mt. Tokachidake'), sharing information on volcanic activity, hazards, and mudflows."
+          },
+          kids: {
+            ja: "十勝岳の火山や泥流のことを楽しく学べる施設だよ。さっき森や滝で見たこととつなげてみよう！",
+            zh: "能轻松学习十胜岳火山和泥流知识的据点设施！把刚才在森林和瀑布看到的连起来吧。",
+            en: "A center to learn about volcanoes and mudflows—connect what you saw on the trail!"
+          },
+          lookStandard: {
+            ja: "展示を通して、火山活動と砂防・防災の取り組みへの理解を深めましょう。",
+            zh: "通过展示进一步理解火山活动特征与砂防、防灾工程的作用。",
+            en: "Use the displays to deepen understanding of volcanic hazards and sabo erosion control."
+          },
+          lookKids: {
+            ja: "展示を見て、「なんで泥流が起きるの？」「どうやって守るの？」をたしかめよう。",
+            zh: "看看里面的展示，弄清楚泥流是怎么发生的，又是怎样防范的吧！",
+            en: "Check out the exhibits to see how mudflows happen and how areas are protected."
+          }
+        },
+        {
+          code: "031",
+          tag: { ja: "GOAL · 白金温泉へ帰着", zh: "终点 · 返回白金温泉", en: "GOAL · Back to Shirogane Onsen" },
+          name: { ja: "白金温泉へ戻る", zh: "返回白金温泉", en: "Return to Shirogane Onsen" },
+          formal: { ja: "正式名：白金温泉（帰着）", zh: "正式名：白金温泉（帰着）", en: "Official: Shirogane Onsen (Return)" },
+          standard: {
+            ja: "階段286段（徒歩約10分）を経て白金温泉へ戻ります。森・滝・火山防災の学びをまとめましょう。",
+            zh: "经过286级台阶（步行约10分钟）返回白金温泉，总结森林、瀑布与火山防灾的见闻。",
+            en: "Return via the 286-step section (~10 min walk) to Shirogane Onsen to complete the loop."
+          },
+          kids: {
+            ja: "階段に気をつけて白金温泉へもどろう！森と火山のつながりが見つかったかな？",
+            zh: "注意台阶安全回到白金温泉！发现森林和火山之间的奇妙联系了吗？",
+            en: "Take care on the steps back to Shirogane Onsen—great job exploring!"
+          },
+          lookStandard: {
+            ja: "足元に注意して移動し、安全にコースを完了しましょう。",
+            zh: "注意脚下安全，顺利完成本次路线探索。",
+            en: "Watch your step as you finish the course safely."
+          },
+          lookKids: {
+            ja: "最後まで気をつけて、楽しい森のさんぽをしめくくろう！",
+            zh: "走到最后也要小心，给今天的森林散步画上圆满句号！",
+            en: "Careful steps to the end of your forest and volcano walk!"
+          }
+        }
+      ]
+    }
+  };
+
+  function setLanguage(lang) {
+    currentLang = lang;
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.lang === lang);
+    });
+    renderAll();
+  }
+
+  function selectCourse(code) {
+    currentCourse = code;
+    document.querySelectorAll('.course-tab').forEach(tab => {
+      tab.classList.toggle('active', tab.dataset.course === code);
+    });
+    renderAll();
+  }
+
+  function setToneMode(mode) {
+    currentTone = mode;
+    document.getElementById('btn-mode-std').classList.toggle('active', mode === 'standard');
+    document.getElementById('btn-mode-kids').classList.toggle('active', mode === 'kids');
+    renderSpotsOnly();
+  }
+
+  function renderMapSvg(course) {
+    const n = course.mapNodes;
+    const strokeCol = course.theme;
+    return `
+      <svg viewBox="0 0 360 184" width="100%" height="auto" style="display:block;">
+        <rect width="360" height="184" fill="#EEF3EF"/>
+        <path d="M0 36 Q120 14 240 40 T360 28 L360 0 L0 0 Z" fill="#DCE7DF"/>
+        <path d="M${n[0].x} ${n[0].y} C ${n[0].x + 12} ${n[1].y + 12}, ${n[1].x - 10} ${n[1].y - 12}, ${n[1].x} ${n[1].y}
+                 C ${n[1].x + 55} ${n[1].y - 26}, ${n[2].x - 50} ${n[2].y - 22}, ${n[2].x} ${n[2].y}
+                 C ${n[2].x + 38} ${n[2].y + 18}, ${n[3].x + 25} ${n[3].y - 16}, ${n[3].x} ${n[3].y}
+                 C ${n[3].x - 65} ${n[3].y + 28}, ${n[0].x + 65} ${n[0].y + 24}, ${n[0].x} ${n[0].y}"
+              fill="none" stroke="${strokeCol}" stroke-width="3.6" stroke-dasharray="6 5" stroke-linecap="round"/>
+        ${n.map((node, idx) => {
+          const textW = Math.max(58, Math.min(104, node.label[currentLang].length * 7.4 + 14));
+          const rectX = Math.max(6, Math.min(354 - textW, node.x - textW / 2));
+          const rectY = node.y > 110 ? node.y - 34 : node.y + 18;
+          return `
+            <g class="map-node" onclick="focusSpot('spot-${idx + 1}')">
+              <circle cx="${node.x}" cy="${node.y}" r="13" fill="${node.color}"/>
+              <text x="${node.x}" y="${node.y + 4}" font-size="10.5" fill="#FFF" font-weight="800" text-anchor="middle">${idx + 1}</text>
+              <rect x="${rectX}" y="${rectY}" width="${textW}" height="16" rx="5" fill="#FFFFFF" stroke="${node.color}" stroke-width="1"/>
+              <text x="${rectX + textW / 2}" y="${rectY + 11}" font-size="8" fill="#1A221E" font-weight="700" text-anchor="middle">${node.label[currentLang]}</text>
+            </g>
+          `;
+        }).join('')}
+      </svg>
+    `;
+  }
+
+  function renderSpotsOnly() {
+    const ui = UI_STRINGS[currentLang];
+    const course = COURSES[currentCourse];
+    const checks = checkedByCourse[currentCourse];
+    const listEl = document.getElementById('timeline-list');
+
+    listEl.innerHTML = course.spots.map((spot, idx) => {
+      const isChecked = checks[idx];
+      const descText = currentTone === 'kids' ? spot.kids[currentLang] : spot.standard[currentLang];
+      const lookText = currentTone === 'kids' ? spot.lookKids[currentLang] : spot.lookStandard[currentLang];
+      const btnLabel = idx === course.spots.length - 1 ? ui.goalBtn : ui.chkBtn;
+      const walkHtml = idx < course.walks.length
+        ? `<div class="walk-connector">${course.walks[idx][currentLang]}</div>`
+        : '';
+
+      return `
+        <div class="spot-item ${isChecked ? 'checked' : ''}" id="spot-${idx + 1}">
+          <span class="spot-pin"></span>
+          <article class="spot-card">
+            <div class="spot-top-row">
+              <span class="spot-tag">${spot.tag[currentLang]}</span>
+              <span class="spot-code">#${spot.code}</span>
+            </div>
+            <h3 class="spot-name">${spot.name[currentLang]}</h3>
+            <p class="spot-formal">${spot.formal[currentLang]}</p>
+            <p class="spot-summary">${descText}</p>
+            <div class="look-box">
+              <div class="look-label">${ui.lookLabel}</div>
+              <div class="look-text">${lookText}</div>
+            </div>
+            <div class="spot-actions">
+              <button class="checkin-btn" onclick="toggleCheckin(${idx})">
+                <span>${isChecked ? '✅' : '⬜'}</span>
+                <span>${btnLabel}</span>
+              </button>
+            </div>
+          </article>
+        </div>
+        ${walkHtml}
+      `;
+    }).join('');
+
+    updateDock();
+  }
+
+  function renderAll() {
+    const ui = UI_STRINGS[currentLang];
+    const course = COURSES[currentCourse];
+
+    document.documentElement.style.setProperty('--course-theme', course.theme);
+    document.documentElement.style.setProperty('--course-hero-a', course.heroA);
+    document.documentElement.style.setProperty('--course-hero-b', course.heroB);
+
+    document.getElementById('ui-brand').textContent = ui.brand;
+    document.getElementById('ui-map-heading').textContent = ui.mapHeading;
+    document.getElementById('ui-map-hint').textContent = ui.mapHint;
+    document.getElementById('btn-mode-std').textContent = ui.modeStd;
+    document.getElementById('btn-mode-kids').textContent = ui.modeKids;
+    document.getElementById('ui-timeline-heading').textContent = ui.timelineHeading;
+    document.getElementById('ui-timeline-hint').textContent = ui.timelineHint;
+    document.getElementById('ui-tips-heading').textContent = ui.tipsHeading;
+    document.getElementById('ui-footer-title').textContent = ui.footerTitle;
+    document.getElementById('ui-footer-addr').innerHTML = ui.footerAddr;
+    document.getElementById('ui-tel-btn').textContent = ui.telBtn;
+    document.getElementById('ui-dock-title').textContent = ui.dockTitle;
+
+    ['A', 'B', 'C', 'D'].forEach(code => {
+      document.getElementById(`tab-name-${code}`).textContent = COURSES[code].tab[currentLang];
+    });
+
+    document.getElementById('hero-kicker').textContent = course.kicker[currentLang];
+    document.getElementById('hero-title').textContent = course.title[currentLang];
+    document.getElementById('hero-lead').textContent = course.lead[currentLang];
+
+    course.stats.forEach((st, i) => {
+      document.getElementById(`stat${i + 1}-icon`).textContent = st.icon;
+      document.getElementById(`stat${i + 1}-val`).textContent = st.val[currentLang];
+      document.getElementById(`stat${i + 1}-lbl`).textContent = st.lbl[currentLang];
+    });
+
+    document.getElementById('tip1-title').textContent = course.tip1.title[currentLang];
+    document.getElementById('tip1-body').textContent = course.tip1.body[currentLang];
+    document.getElementById('tip2-title').textContent = course.tip2.title[currentLang];
+    document.getElementById('tip2-body').textContent = course.tip2.body[currentLang];
+
+    document.getElementById('map-svg-wrap').innerHTML = renderMapSvg(course);
+    renderSpotsOnly();
+  }
+
+  function focusSpot(spotId) {
+    const el = document.getElementById(spotId);
+    if (!el) return;
+    document.querySelectorAll('.spot-item').forEach(item => item.classList.remove('active-highlight'));
+    el.classList.add('active-highlight');
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function toggleCheckin(idx) {
+    checkedByCourse[currentCourse][idx] = !checkedByCourse[currentCourse][idx];
+    renderSpotsOnly();
+  }
+
+  function updateDock() {
+    const ui = UI_STRINGS[currentLang];
+    const checks = checkedByCourse[currentCourse];
+    const doneCount = checks.filter(Boolean).length;
+    const total = checks.length;
+
+    document.getElementById('dock-count').textContent = `${doneCount} / ${total}`;
+    document.getElementById('dock-fill').style.width = `${(doneCount / total) * 100}%`;
+    document.getElementById('ui-dock-sub').textContent = doneCount === total ? ui.dockDone : ui.dockSub;
+  }
+
+  window.addEventListener('DOMContentLoaded', renderAll);
+</script>
+</body>
+</html>
