@@ -1,4 +1,4 @@
-html_content = """<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8" />
@@ -53,7 +53,6 @@ html_content = """<!DOCTYPE html>
     position: relative;
   }
 
-  /* Flat Inline SVG Utility */
   .flat-ico {
     display: inline-flex;
     align-items: center;
@@ -66,7 +65,6 @@ html_content = """<!DOCTYPE html>
     display: block;
   }
 
-  /* Sticky Top Bar */
   .app-header {
     position: sticky;
     top: 0;
@@ -94,7 +92,6 @@ html_content = """<!DOCTYPE html>
     text-overflow: ellipsis;
   }
 
-  /* 3-Language Segmented Switcher (JA / ZH / EN) */
   .lang-switcher {
     display: inline-flex;
     background: #E5E0D5;
@@ -123,7 +120,6 @@ html_content = """<!DOCTYPE html>
     color: #FFFFFF;
   }
 
-  /* Course Selector Strip (A / B / C / D) */
   .course-nav-wrap {
     padding: 12px 16px 4px;
   }
@@ -179,7 +175,6 @@ html_content = """<!DOCTYPE html>
     color: #FFFFFF;
   }
 
-  /* Hero Section - Flat Solid Architecture */
   .hero {
     padding: 10px 16px 6px;
   }
@@ -284,7 +279,6 @@ html_content = """<!DOCTYPE html>
     line-height: 1.25;
   }
 
-  /* Section Blocks */
   .section-block {
     padding: 14px 16px 4px;
   }
@@ -375,7 +369,6 @@ html_content = """<!DOCTYPE html>
     border: 1px solid #DCD6CA;
   }
 
-  /* Timeline Spot Cards - Flat 2D */
   .timeline-list {
     position: relative;
     padding-left: 22px;
@@ -545,7 +538,6 @@ html_content = """<!DOCTYPE html>
     margin: 0 0 12px 2px;
   }
 
-  /* Tips Card */
   .prep-card {
     background: var(--bg-card);
     border-radius: var(--radius-xl);
@@ -582,7 +574,6 @@ html_content = """<!DOCTYPE html>
     display: block;
   }
 
-  /* Footer */
   .footer-card {
     margin: 16px 16px 0;
     background: #EAE5DA;
@@ -618,7 +609,6 @@ html_content = """<!DOCTYPE html>
     transition: background-color 0.2s ease;
   }
 
-  /* Bottom Floating Dock - Flat */
   .bottom-dock {
     position: fixed;
     bottom: 12px;
@@ -693,7 +683,6 @@ html_content = """<!DOCTYPE html>
 </head>
 <body>
 
-  <!-- Top Sticky Header with 3-Language Switcher (JA / ZH / EN) -->
   <header class="app-header">
     <div class="header-brand">
       <span class="flat-ico" aria-hidden="true">
@@ -711,7 +700,6 @@ html_content = """<!DOCTYPE html>
     </div>
   </header>
 
-  <!-- Course Switcher Tabs (A / B / C / D) -->
   <nav class="course-nav-wrap" aria-label="Course Selector">
     <div class="course-tabs" id="course-tabs">
       <button class="course-tab active" data-course="A" onclick="selectCourse('A')">
@@ -733,7 +721,6 @@ html_content = """<!DOCTYPE html>
     </div>
   </nav>
 
-  <!-- Hero Summary Card -->
   <section class="hero">
     <div class="hero-card" id="hero-card">
       <svg class="hero-visual-bg" viewBox="0 0 240 160" fill="none">
@@ -765,7 +752,6 @@ html_content = """<!DOCTYPE html>
     </div>
   </section>
 
-  <!-- Route Diagram & Audience Tone Toggle -->
   <section class="section-block">
     <div class="block-header">
       <h2 class="block-title">
@@ -791,7 +777,6 @@ html_content = """<!DOCTYPE html>
     </div>
   </section>
 
-  <!-- Step-by-Step Guide List -->
   <section class="section-block">
     <div class="block-header">
       <h2 class="block-title">
@@ -810,7 +795,6 @@ html_content = """<!DOCTYPE html>
     <div class="timeline-list" id="timeline-list"></div>
   </section>
 
-  <!-- Practical Tips -->
   <section class="section-block">
     <div class="block-header">
       <h2 class="block-title">
@@ -838,7 +822,6 @@ html_content = """<!DOCTYPE html>
     </div>
   </section>
 
-  <!-- Official Contact Footer -->
   <footer class="footer-card">
     <h3 id="ui-footer-title"></h3>
     <p id="ui-footer-addr"></p>
@@ -852,7 +835,6 @@ html_content = """<!DOCTYPE html>
     </a>
   </footer>
 
-  <!-- Bottom Floating Dock -->
   <div class="bottom-dock">
     <div class="dock-info">
       <span class="dock-title" id="ui-dock-title"></span>
@@ -878,7 +860,6 @@ html_content = """<!DOCTYPE html>
     D: [false, false, false, false, false]
   };
 
-  /* Flat Vector SVG Icon Library (No gradients, no shadows, clean 2D strokes/fills) */
   const FLAT_ICONS = {
     sneaker: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16.5V19a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-2c0-1.6-1.1-2.9-2.7-3.2L14 13l-2.5-4.5L8 10.5l-2.2-1.2L3 12v4.5Z"/><line x1="3" y1="16.5" x2="21" y2="16.5"/></svg>`,
     clock: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>`,
@@ -1313,7 +1294,7 @@ html_content = """<!DOCTYPE html>
           },
           lookStandard: {
             ja: "ガイドを希望される場合は十勝岳ジオパーク推進協議会へお問い合わせください。",
-            zh: "如需向导服务，请联系十胜岳ジオパーク推進協議会。",
+            zh: "如需向导服务，请联系十勝岳ジオパーク推進協議会。",
             en: "Contact the Tokachidake Geopark Promotion Council if you would like a guide."
           },
           lookKids: {
@@ -1855,9 +1836,3 @@ html_content = """<!DOCTYPE html>
 </script>
 </body>
 </html>
-"""
-
-with open("tokachidake-geocourse-abcd-flat.html", "w", encoding="utf-8") as f:
-    f.write(html_content)
-
-print("Flat version generated. Length:", len(html_content))
